@@ -2,6 +2,7 @@ package com.learn.springsecurity.config;
 
 import com.learn.springsecurity.constant.UriConstants;
 import com.learn.springsecurity.filter.JwtAuthFilter;
+import com.learn.springsecurity.repository.EmployeeRepo;
 import com.learn.springsecurity.service.EmpUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -36,10 +37,13 @@ public class SecurityConfig {
     @Autowired
     JwtAuthFilter jwtAuthFilter;
 
+    @Autowired
+    EmployeeRepo employeeRepo;
+
     public UserDetailsService userDetailsService(){
         // Now we are telling to spring boot, use my UserDetailsServices ,
         // my services will go , talk to Db and give you users as you want it.
-        return new EmpUserDetailsService();
+        return new EmpUserDetailsService(employeeRepo);
     }
 
     // This method helps to secure and non-secure some urls

@@ -27,9 +27,9 @@ public class EmployeeController {
 
 
     @GetMapping("/testemp")
+    @PreAuthorize("hasRole('USER')")
     public String testingEmpMethod(){
-        // TODO: check for token
-        return "This is secured Endpoint...";
+        return "This is secured Endpoint, only user is able to access it...";
     }
 
     // add emp

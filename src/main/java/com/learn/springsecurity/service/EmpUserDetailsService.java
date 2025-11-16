@@ -13,8 +13,14 @@ import java.util.Optional;
 @Service
 public class EmpUserDetailsService implements UserDetailsService {
 
-    @Autowired
+   // @Autowired
     EmployeeRepo employeeRepo;
+
+    // Constructor injection
+    @Autowired
+    public EmpUserDetailsService(EmployeeRepo employeeRepo) {
+        this.employeeRepo = employeeRepo;
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
