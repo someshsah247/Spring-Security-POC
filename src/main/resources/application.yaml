@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: Employee-Management
+  datasource:
+    url: jdbc:mysql://localhost:3306/employee_management?useSSL=false
+    username: root
+    password: somesh
+    test-while-idle: true     # YAML standard: use hyphen-case
+    validation-query: SELECT 1
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming.strategy: org.hibernate.cfg.ImprovedNamingStrategy   # '.' instead of '-'
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: true
+  profile:
+    active: default
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    org.springdoc: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  file:
+    name: logs/app.log
+
+
+
+
+
+
+
+
+#spring:
+#  application:
+#    name : Employee-Management
+#  datasource:
+#    password: somesh
+#    testWhileIdle: true
+#    url: jdbc:mysql://localhost:3306/employee_management?useSSL=false
+#    username: root
+#    validationQuery: SELECT 1
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#      naming-strategy: org.hibernate.cfg.ImprovedNamingStrategy
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.MySQLDialect
+#        format_sql: true
+#    show-sql: true
+#  profile:
+#    active: default
+#
+#server:
+#  port: 8080
+#
+#logging:
+#  level:
+#    root: INFO
+#    org.springdoc: INFO
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+#  file:
+#    name: logs/app.log
+#
+#
+#
